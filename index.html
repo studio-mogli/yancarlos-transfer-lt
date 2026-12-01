@@ -1,0 +1,1919 @@
+<!--
+  TAXI LAS TERRENAS AIRPORT — Yan Carlos Piantini
+  Engineered by Studio Mogli (https://studiomogli.com)
+-->
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Studio Mogli" />
+  <meta name="theme-color" content="#0052CC" />
+
+  <title>TAXI LAS TERRENAS AIRPORT | Direct Private Airport Transfers — Yan Carlos Piantini</title>
+  <meta name="description" content="Direct 24/7 private airport transfers in Las Terrenas with Yan Carlos Piantini (Mr. Carlos). From $80 USD (AZS), $170 (SDQ), $180 (POP), $280 (LRM), $350 (PUJ). Zero middleman fees." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TAXI LAS TERRENAS AIRPORT | Direct Private Transfers — Mr. Carlos" />
+  <meta property="og:description" content="4.8 ★ (37 Google Reviews) · Open 24/7. Direct Las Terrenas airport transfers from AZS, SDQ, POP, LRM & PUJ starting at $80 USD. Book directly on WhatsApp." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_DO" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cobalt: {
+              DEFAULT: '#0052CC',
+              hover: '#003D99',
+              soft: '#EAF2FF'
+            },
+            mist: '#F4F7FB',
+            aviation: {
+              DEFAULT: '#0B1528',
+              light: '#13223D'
+            },
+            wa: {
+              DEFAULT: '#16A34A',
+              hover: '#15803D'
+            }
+          },
+          fontFamily: {
+            heading: ['"Sora"', 'sans-serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 8px 28px -10px rgba(11, 21, 40, 0.08)',
+            elevated: '0 22px 50px -16px rgba(11, 21, 40, 0.16)',
+            sheet: '0 28px 70px -16px rgba(11, 21, 40, 0.36)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .media-protected,
+    .media-protected img {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ticket-divider {
+      background-image: repeating-linear-gradient(
+        to right,
+        #CBD5E1 0,
+        #CBD5E1 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      height: 1px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #sm-overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(11, 21, 40, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+
+    #sm-overlay-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .sm-portal-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1000;
+      max-height: 86vh;
+      overflow-y: auto;
+      border-top-left-radius: 1.5rem;
+      border-top-right-radius: 1.5rem;
+      padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+      transform: translateY(105%);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.2s ease;
+      will-change: transform, opacity;
+    }
+
+    .sm-portal-sheet.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    @media (min-width: 768px) {
+      .sm-portal-sheet {
+        top: 50%;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+        width: calc(100% - 2rem);
+        max-width: 480px;
+        max-height: 88vh;
+        border-radius: 1.25rem;
+        padding-bottom: 1.5rem;
+        transform: translate(-50%, -46%) scale(0.96);
+      }
+
+      .sm-portal-sheet.is-open {
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    .picker-trigger[aria-expanded="true"] {
+      border-color: #0052CC;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.16);
+    }
+
+    .picker-trigger[aria-expanded="true"] .picker-chevron {
+      transform: rotate(180deg);
+    }
+
+    .sticky-safe {
+      padding-bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .animate-pulse-dot {
+      animation: pulseDot 1.8s infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-aviation font-sans antialiased selection:bg-cobalt/15 selection:text-cobalt overflow-x-hidden">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[68px] sm:h-[76px] flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt rounded-lg">
+        <div class="flex flex-col leading-none min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-heading font-extrabold text-[13px] sm:text-[15px] tracking-tight text-aviation truncate">TAXI LAS TERRENAS</span>
+            <span class="inline-flex items-center gap-1 bg-cobalt-soft text-cobalt text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 tabular-nums">
+              <span class="w-1.5 h-1.5 rounded-full bg-cobalt animate-pulse-dot"></span>
+              24/7
+            </span>
+          </div>
+          <span class="text-[11px] font-semibold tracking-[0.18em] uppercase text-cobalt mt-1">AIRPORT EXPRESS · MR. CARLOS</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600" aria-label="Primary navigation">
+        <a href="#fares" data-i18n="nav_fares" class="hover:text-cobalt transition-colors">Airport Fares</a>
+        <a href="#fleet" data-i18n="nav_fleet" class="hover:text-cobalt transition-colors">Private Fleet</a>
+        <a href="#night-ops" data-i18n="nav_night" class="hover:text-cobalt transition-colors">24/7 Arrivals</a>
+        <a href="#mr-carlos" data-i18n="nav_reviews" class="hover:text-cobalt transition-colors">Mr. Carlos &amp; Reviews</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div class="inline-flex items-center bg-mist border border-slate-200 rounded-full p-[3px]" role="group" aria-label="Language switcher">
+          <button type="button" id="btn-lang-en" onclick="StudioMogli.setLanguage('en', true)" aria-pressed="true" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold tracking-wide transition-colors bg-cobalt text-white">EN</button>
+          <button type="button" id="btn-lang-es" onclick="StudioMogli.setLanguage('es', true)" aria-pressed="false" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold tracking-wide transition-colors text-slate-600 hover:text-aviation">ES</button>
+        </div>
+
+        <a href="https://wa.me/18294677596" data-wa-type="general" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Mr. Carlos" class="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.97] text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 rounded-full shadow-md shadow-wa/25 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+          </svg>
+          <span class="hidden sm:inline" data-i18n="nav_whatsapp">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bright Split Hero & Direct Booking Card -->
+  <section id="top" class="relative bg-gradient-to-b from-mist via-white to-white pt-7 pb-10 sm:pt-12 sm:pb-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+      <!-- Left Column: Editorial Headline + Framed Fleet Showcase -->
+      <div class="lg:col-span-7 flex flex-col">
+        <a href="https://maps.app.goo.gl/mq5Vq3bprLgyo1PP9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 self-start bg-white hover:bg-cobalt-soft border border-slate-200 hover:border-cobalt/40 rounded-full px-3.5 py-2 shadow-sm transition mb-5">
+          <span class="text-amber-500 text-xs sm:text-sm font-bold leading-none" aria-hidden="true">★ 4.8</span>
+          <span class="text-slate-300 text-xs" aria-hidden="true">·</span>
+          <span class="text-xs font-semibold text-aviation" data-i18n="hero_trust_pill">37 Google Reviews · Open 24/7 · Direct Driver Rate ↗</span>
+        </a>
+
+        <h1 class="font-heading text-[30px] sm:text-[42px] lg:text-[46px] font-extrabold text-aviation leading-[1.12] tracking-tight" data-i18n="hero_headline">
+          Direct Las Terrenas Airport Transfers. <span class="text-cobalt">Zero Middleman Fees.</span>
+        </h1>
+
+        <p class="text-[15px] sm:text-[17px] text-slate-600 leading-relaxed mt-4 max-w-2xl" data-i18n="hero_subheadline">
+          Book directly with <strong class="text-aviation font-semibold">Yan Carlos Piantini ("Mr. Carlos")</strong>. Share your flight number on WhatsApp for pre-confirmed 24/7 pickups across all 5 Dominican airports in spotless, air-conditioned private vehicles.
+        </p>
+
+        <!-- Hero Vehicle Stage -->
+        <div class="mt-6 sm:mt-7">
+          <div class="media-protected relative aspect-[16/10] rounded-2xl overflow-hidden border border-slate-200 bg-mist shadow-elevated group" data-media-guard>
+            <img src="fleet-sienna-villa.jpg" alt="Pearl white Toyota Sienna VIP airport transfer minivan in Las Terrenas" draggable="false" onerror="StudioMogli.showImageFallback(this, 'VIP Minivan · Toyota Sienna')" class="w-full h-full object-cover pointer-events-none transition-transform duration-700 group-hover:scale-[1.02]" />
+            <div class="img-fallback hidden absolute inset-0 z-[1] bg-gradient-to-br from-mist to-cobalt-soft flex-col items-center justify-center p-6 text-center" aria-hidden="true">
+              <svg class="w-16 h-16 text-cobalt/75 mb-2.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/>
+              </svg>
+              <span class="img-fallback-label text-xs font-bold uppercase tracking-widest text-cobalt">VIP Minivan · Toyota Sienna</span>
+            </div>
+            <div class="absolute inset-0 z-[2] bg-gradient-to-t from-aviation/55 via-transparent to-transparent pointer-events-none"></div>
+
+            <!-- Floating Cobalt & White Price Tag -->
+            <div class="absolute bottom-3.5 left-3.5 right-3.5 sm:right-auto z-[3] inline-flex items-center justify-between sm:justify-start gap-3 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-xl px-3.5 py-2.5 shadow-lg">
+              <div class="flex items-center gap-2.5">
+                <span class="bg-cobalt text-white text-[11px] font-bold tracking-wider px-2 py-1 rounded-md tabular-nums">AZS</span>
+                <div class="leading-tight">
+                  <p class="text-[11px] font-semibold text-slate-500" data-i18n="hero_tag_route">El Catey ↔ Las Terrenas</p>
+                  <p class="text-sm font-extrabold text-aviation tabular-nums" data-i18n="hero_tag_fare">From $80 USD</p>
+                </div>
+              </div>
+              <span class="hidden sm:inline-block h-6 w-px bg-slate-200"></span>
+              <span class="text-[11px] font-bold text-cobalt uppercase tracking-wider" data-i18n="hero_tag_direct">Private Vehicle</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Elevated Direct Booking Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-elevated overflow-hidden">
+          <div class="h-1.5 w-full bg-cobalt"></div>
+          <div class="p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-cobalt" data-i18n="form_eyebrow">Direct WhatsApp Dispatch</p>
+                <h2 class="font-heading text-xl font-bold text-aviation mt-0.5" data-i18n="form_title">Lock In Your Pickup</h2>
+              </div>
+              <span class="inline-flex items-center gap-1.5 bg-cobalt-soft text-cobalt text-[11px] font-bold px-2.5 py-1.5 rounded-full shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-cobalt animate-pulse-dot"></span>
+                <span data-i18n="form_badge">Open 24/7</span>
+              </span>
+            </div>
+
+            <form id="direct-booking-form" class="flex flex-col gap-3.5">
+              <!-- Route Trigger -->
+              <div>
+                <span id="label-route" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="form_route_label">Airport / Route</span>
+                <button
+                  type="button"
+                  id="trigger-route"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="sm-route-sheet"
+                  aria-labelledby="label-route trigger-route"
+                  onclick="StudioMogli.openPicker('route')"
+                  class="picker-trigger w-full flex items-center justify-between gap-2.5 bg-mist hover:bg-white border border-slate-200 hover:border-cobalt rounded-xl px-3.5 py-3 text-left transition min-h-[50px]"
+                >
+                  <span class="flex items-center gap-2.5 min-w-0 flex-1">
+                    <span id="route-display-code" class="bg-cobalt text-white text-[11px] font-bold tracking-wider px-2 py-0.5 rounded-md shrink-0 tabular-nums">AZS</span>
+                    <span class="flex flex-col min-w-0">
+                      <span id="route-display-text" class="text-sm font-semibold text-aviation truncate">El Catey (AZS) ↔ Las Terrenas</span>
+                      <span id="route-display-fare" class="text-xs font-bold text-cobalt tabular-nums">From $80 USD</span>
+                    </span>
+                  </span>
+                  <svg class="picker-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Passengers & Date Grid -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <span id="label-pax" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="form_pax_label">Passengers</span>
+                  <button
+                    type="button"
+                    id="trigger-pax"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                    aria-controls="sm-pax-sheet"
+                    aria-labelledby="label-pax trigger-pax"
+                    onclick="StudioMogli.openPicker('pax')"
+                    class="picker-trigger w-full flex items-center justify-between gap-2 bg-mist hover:bg-white border border-slate-200 hover:border-cobalt rounded-xl px-3.5 py-3 text-left transition min-h-[48px]"
+                  >
+                    <span id="pax-display-text" class="text-sm font-semibold text-aviation truncate">1–3 Passengers</span>
+                    <svg class="picker-chevron w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <div>
+                  <span id="label-date" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="form_date_label">Date (Optional)</span>
+                  <button
+                    type="button"
+                    id="trigger-date"
+                    aria-haspopup="dialog"
+                    aria-expanded="false"
+                    aria-controls="sm-date-sheet"
+                    aria-labelledby="label-date trigger-date"
+                    onclick="StudioMogli.openPicker('date')"
+                    class="picker-trigger w-full flex items-center justify-between gap-2 bg-mist hover:bg-white border border-slate-200 hover:border-cobalt rounded-xl px-3.5 py-3 text-left transition min-h-[48px]"
+                  >
+                    <span id="date-display-text" class="text-sm font-medium text-slate-500 truncate">Select date</span>
+                    <svg class="w-4 h-4 text-cobalt shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Optional Flight Number Input -->
+              <div>
+                <label for="flight-input" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="form_flight_label">Flight Number (Optional)</label>
+                <div class="relative">
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-cobalt pointer-events-none" aria-hidden="true">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
+                    </svg>
+                  </span>
+                  <input
+                    type="text"
+                    id="flight-input"
+                    maxlength="24"
+                    autocomplete="off"
+                    placeholder="e.g. AA 1420 / JB 809"
+                    class="w-full bg-mist focus:bg-white border border-slate-200 focus:border-cobalt focus:ring-2 focus:ring-cobalt/15 rounded-xl pl-10 pr-3.5 py-3 text-sm font-medium text-aviation placeholder:text-slate-400 outline-none transition min-h-[48px]"
+                  />
+                </div>
+              </div>
+
+              <!-- Live Dynamic Estimate Bar -->
+              <div class="bg-cobalt-soft/80 border border-cobalt/20 rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p id="live-estimate-label" class="text-[11px] font-bold uppercase tracking-wider text-cobalt" data-i18n="form_estimate_label">Starting Reference Fare</p>
+                  <p class="text-xs text-slate-600 mt-0.5 truncate" data-i18n="form_estimate_sub">Per private vehicle · Direct with Mr. Carlos</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <p id="live-estimate-price" class="font-heading text-lg font-extrabold text-aviation tabular-nums">From $80 USD</p>
+                </div>
+              </div>
+
+              <!-- Primary WhatsApp CTA -->
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 bg-wa hover:bg-wa-hover active:scale-[0.99] text-white text-[15px] font-bold py-3.5 px-5 rounded-xl shadow-lg shadow-wa/30 transition min-h-[52px]">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+                </svg>
+                <span data-i18n="form_cta">Reserve Direct on WhatsApp</span>
+              </button>
+
+              <p class="text-center text-xs text-slate-500" data-i18n="form_note">Instant confirmation · Zero platform commissions</p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3-Point Direct Value Strip -->
+  <section class="bg-mist border-y border-slate-200 py-6 sm:py-7">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        <div class="reveal flex items-center gap-3.5 bg-white border border-slate-200/80 rounded-xl p-4">
+          <div class="w-10 h-10 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-aviation" data-i18n="val_1_title">Zero Agency Commission</h3>
+            <p class="text-xs text-slate-600 mt-0.5" data-i18n="val_1_desc">Direct driver pricing — no third-party booking markups.</p>
+          </div>
+        </div>
+
+        <div class="reveal flex items-center gap-3.5 bg-white border border-slate-200/80 rounded-xl p-4">
+          <div class="w-10 h-10 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-aviation" data-i18n="val_2_title">Flight-Tracked 24/7 Pickups</h3>
+            <p class="text-xs text-slate-600 mt-0.5" data-i18n="val_2_desc">Send your flight code once; Mr. Carlos confirms before you fly.</p>
+          </div>
+        </div>
+
+        <div class="reveal flex items-center gap-3.5 bg-white border border-slate-200/80 rounded-xl p-4">
+          <div class="w-10 h-10 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-aviation" data-i18n="val_3_title">Spotless Private A/C Fleet</h3>
+            <p class="text-xs text-slate-600 mt-0.5" data-i18n="val_3_desc">Dedicated Toyota Siennas &amp; Hyundai vans — never shared.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Airport Boarding-Pass Fare Board -->
+  <section id="fares" class="py-14 sm:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9 reveal">
+        <div class="max-w-2xl">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cobalt" data-i18n="fares_eyebrow">Transparent Direct Fares</p>
+          <h2 class="font-heading text-[28px] sm:text-[36px] font-extrabold text-aviation leading-tight mt-1.5" data-i18n="fares_title">5-Airport Direct Boarding Pass Rates</h2>
+          <p class="text-sm sm:text-[15px] text-slate-600 mt-2.5 leading-relaxed" data-i18n="fares_subtitle">
+            Door-to-door private transfers connecting every major Dominican airport directly to your hotel, villa, or Airbnb in Las Terrenas. Tap any route to reserve directly with Mr. Carlos.
+          </p>
+        </div>
+        <span class="inline-flex items-center gap-2 self-start bg-cobalt-soft text-cobalt text-xs font-bold px-3.5 py-2 rounded-full shrink-0" data-i18n="fares_badge">Per Private Vehicle · USD</span>
+      </div>
+
+      <!-- Boarding-Pass Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- AZS -->
+        <article class="reveal bg-white border border-slate-200 hover:border-cobalt/50 rounded-2xl shadow-card hover:shadow-elevated transition flex flex-col justify-between overflow-hidden">
+          <div class="p-5 pb-4">
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <div class="inline-flex items-center gap-2">
+                <span class="bg-cobalt text-white font-heading text-xs font-bold tracking-wider px-2.5 py-1 rounded-md tabular-nums">AZS</span>
+                <span class="text-xs font-semibold text-slate-400">↔</span>
+                <span class="bg-mist text-aviation font-heading text-xs font-bold tracking-wider px-2.5 py-1 rounded-md">LT</span>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-cobalt bg-cobalt-soft px-2.5 py-1 rounded-full" data-i18n="bp_azs_tag">Closest · ~35 min</span>
+            </div>
+            <h3 class="font-heading text-lg font-bold text-aviation leading-snug" data-i18n="bp_azs_title">El Catey Airport ↔ Las Terrenas</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed" data-i18n="bp_azs_desc">Samaná International (AZS). Fast, direct private pickup right outside arrivals.</p>
+          </div>
+          <div class="relative px-5">
+            <div class="ticket-divider w-full"></div>
+          </div>
+          <div class="p-5 pt-4 bg-mist/45 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500" data-i18n="bp_from_label">Starting Fare</p>
+              <p class="font-heading text-2xl font-extrabold text-aviation tabular-nums" data-i18n="bp_azs_price">From $80</p>
+            </div>
+            <a href="https://wa.me/18294677596" data-wa-type="route" data-wa-key="azs" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 bg-wa hover:bg-wa-hover active:scale-[0.98] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition min-h-[44px]" data-i18n="bp_cta">
+              Book WhatsApp →
+            </a>
+          </div>
+        </article>
+
+        <!-- SDQ -->
+        <article class="reveal relative bg-white border-2 border-cobalt rounded-2xl shadow-elevated transition flex flex-col justify-between overflow-hidden">
+          <div class="p-5 pb-4">
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <div class="inline-flex items-center gap-2">
+                <span class="bg-cobalt text-white font-heading text-xs font-bold tracking-wider px-2.5 py-1 rounded-md tabular-nums">SDQ</span>
+                <span class="text-xs font-semibold text-slate-400">↔</span>
+                <span class="bg-mist text-aviation font-heading text-xs font-bold tracking-wider px-2.5 py-1 rounded-md">LT</span>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-white bg-cobalt px-2.5 py-1 rounded-full" data-i18n="bp_sdq_tag">Most Popular</span>
+            </div>
+            <h3 class="font-heading text-lg font-bold text-aviation leading-snug" data-i18n="bp_sdq_title">Santo Domingo / Airport ↔ Las Terrenas</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed" data-i18n="bp_sdq_desc">Las Américas (SDQ) &amp; Santo Domingo Centro (~2–2.5 hrs via Scenic Atlantic Blvd).</p>
+          </div>
+          <div class="relative px-5">
+            <div class="ticket-divider w-full"></div>
+          </div>
+          <div class="p-5 pt-4 bg-cobalt-soft/45 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500" data-i18n="bp_from_label">Starting Fare</p>
+              <p class="font-heading text-2xl font-extrabold text-aviation tabular-nums" data-i18n="bp_sdq_price">From $170</p>
+            </div>
+            <a href="https://wa.me/18294677596" data-wa-type="route" data-wa-key="sdq" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 bg-wa hover:bg-wa-hover active:scale-[0.98] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition min-h-[44px]" data-i18n="bp_cta">
+              Book WhatsApp →
+            </a>
+          </div>
+        </article>
+
+        <!-- POP -->
+        <article class="reveal bg-white border border-slate-200 hover:border-cobalt/50 rounded-2xl shadow-card hover:shadow-elevated transition flex flex-col justify-between overflow-hidden">
+          <div class="p-5 pb-4">
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <div class="inline-flex items-center gap-2">
+                <span class="bg-cobalt text-white font-heading text-xs font-bold tracking-wider px-2.5 py-1 rounded-md tabular-nums">POP</span>
+                <span class="text-xs font-semibold text-slate-400">↔</span>
+                <span class="bg-mist text-aviation font-heading text-xs font-bold tracking-wider px-2.5 py-1 rounded-md">LT</span>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 bg-mist px-2.5 py-1 rounded-full" data-i18n="bp_pop_tag">North Coast · ~2.5h</span>
+            </div>
+            <h3 class="font-heading text-lg font-bold text-aviation leading-snug" data-i18n="bp_pop_title">Puerto Plata Airport ↔ Las Terrenas</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed" data-i18n="bp_pop_desc">Gregorio Luperón (POP). Comfortable coastal drive straight to your villa.</p>
+          </div>
+          <div class="relative px-5">
+            <div class="ticket-divider w-full"></div>
+          </div>
+          <div class="p-5 pt-4 bg-mist/45 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500" data-i18n="bp_from_label">Starting Fare</p>
+              <p class="font-heading text-2xl font-extrabold text-aviation tabular-nums" data-i18n="bp_pop_price">From $180</p>
+            </div>
+            <a href="https://wa.me/18294677596" data-wa-type="route" data-wa-key="pop" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 bg-wa hover:bg-wa-hover active:scale-[0.98] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition min-h-[44px]" data-i18n="bp_cta">
+              Book WhatsApp →
+            </a>
+          </div>
+        </article>
+
+        <!-- LRM -->
+        <article class="reveal bg-white border border-slate-200 hover:border-cobalt/50 rounded-2xl shadow-card hover:shadow-elevated transition flex flex-col justify-between overflow-hidden">
+          <div class="p-5 pb-4">
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <div class="inline-flex items-center gap-2">
+                <span class="bg-cobalt text-white font-heading text-xs font-bold tracking-wider px-2.5 py-1 rounded-md tabular-nums">LRM</span>
+                <span class="text-xs font-semibold text-slate-400">↔</span>
+                <span class="bg-mist text-aviation font-heading text-xs font-bold tracking-wider px-2.5 py-1 rounded-md">LT</span>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 bg-mist px-2.5 py-1 rounded-full" data-i18n="bp_lrm_tag">Direct · ~3 hrs</span>
+            </div>
+            <h3 class="font-heading text-lg font-bold text-aviation leading-snug" data-i18n="bp_lrm_title">La Romana Airport ↔ Las Terrenas</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed" data-i18n="bp_lrm_desc">La Romana (LRM) &amp; cruise port private transfers with generous luggage capacity.</p>
+          </div>
+          <div class="relative px-5">
+            <div class="ticket-divider w-full"></div>
+          </div>
+          <div class="p-5 pt-4 bg-mist/45 flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500" data-i18n="bp_from_label">Starting Fare</p>
+              <p class="font-heading text-2xl font-extrabold text-aviation tabular-nums" data-i18n="bp_lrm_price">From $280</p>
+            </div>
+            <a href="https://wa.me/18294677596" data-wa-type="route" data-wa-key="lrm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 bg-wa hover:bg-wa-hover active:scale-[0.98] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition min-h-[44px]" data-i18n="bp_cta">
+              Book WhatsApp →
+            </a>
+          </div>
+        </article>
+
+        <!-- PUJ -->
+        <article class="reveal bg-white border border-slate-200 hover:border-cobalt/50 rounded-2xl shadow-card hover:shadow-elevated transition flex flex-col justify-between overflow-hidden md:col-span-2 lg:col-span-2">
+          <div class="p-5 pb-4">
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <div class="inline-flex items-center gap-2">
+                <span class="bg-cobalt text-white font-heading text-xs font-bold tracking-wider px-2.5 py-1 rounded-md tabular-nums">PUJ</span>
+                <span class="text-xs font-semibold text-slate-400">↔</span>
+                <span class="bg-mist text-aviation font-heading text-xs font-bold tracking-wider px-2.5 py-1 rounded-md">LT</span>
+              </div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 bg-mist px-2.5 py-1 rounded-full" data-i18n="bp_puj_tag">Cross-Island · ~3.5–4 hrs</span>
+            </div>
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-aviation leading-snug" data-i18n="bp_puj_title">Punta Cana Airport ↔ Las Terrenas</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed max-w-xl" data-i18n="bp_puj_desc">Punta Cana International (PUJ) &amp; Bávaro resorts. Smooth cross-island highway ride with optional rest stops on request.</p>
+          </div>
+          <div class="relative px-5">
+            <div class="ticket-divider w-full"></div>
+          </div>
+          <div class="p-5 pt-4 bg-mist/45 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500" data-i18n="bp_from_label">Starting Fare</p>
+              <p class="font-heading text-2xl font-extrabold text-aviation tabular-nums" data-i18n="bp_puj_price">From $350</p>
+            </div>
+            <a href="https://wa.me/18294677596" data-wa-type="route" data-wa-key="puj" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 bg-wa hover:bg-wa-hover active:scale-[0.98] text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition min-h-[44px]" data-i18n="bp_cta">
+              Book WhatsApp →
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Compact Local Rides Banner -->
+      <div class="reveal mt-5 bg-mist border border-slate-200 rounded-2xl p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <span class="bg-aviation text-white font-heading text-xs font-bold tracking-wider px-2.5 py-1.5 rounded-lg shrink-0">SAMANÁ</span>
+          <div>
+            <h3 class="font-heading text-base font-bold text-aviation" data-i18n="local_banner_title">Local Las Terrenas &amp; Samaná Rides</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5" data-i18n="local_banner_desc">Playa Bonita, Playa Cosón, El Portillo, El Limón, Las Galeras &amp; restaurant pickups · Direct WhatsApp Quote.</p>
+          </div>
+        </div>
+        <a href="https://wa.me/18294677596" data-wa-type="route" data-wa-key="local" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shrink-0 transition min-h-[44px]" data-i18n="local_banner_cta">
+          Direct WhatsApp Quote →
+        </a>
+      </div>
+
+      <!-- Rate Verification Note -->
+      <p class="mt-4 text-xs text-slate-500 leading-relaxed flex items-start gap-2" data-i18n="fares_disclaimer">
+        <svg class="w-4 h-4 text-cobalt shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/>
+        </svg>
+        <span>Starting reference fares per private vehicle. Final rate for Santo Domingo airport/city, group size, or hotel location confirmed directly on WhatsApp.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Real Fleet Showcase + 24/7 Night Operations -->
+  <section id="fleet" class="py-14 sm:py-20 bg-mist border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-8 reveal">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cobalt" data-i18n="fleet_eyebrow">Real Multi-Vehicle Capacity</p>
+        <h2 class="font-heading text-[28px] sm:text-[36px] font-extrabold text-aviation leading-tight mt-1.5" data-i18n="fleet_title">Clean, Private Vehicles Ready Around the Clock</h2>
+        <p class="text-sm sm:text-[15px] text-slate-600 mt-2.5 leading-relaxed" data-i18n="fleet_subtitle">
+          Whether you are landing solo, traveling with family and extra suitcases, or coordinating a 15-guest group, every transfer is 100% private with strong A/C.
+        </p>
+      </div>
+
+      <!-- Wide Multi-Vehicle Capacity Proof Banner -->
+      <div class="reveal mb-7">
+        <div class="media-protected relative aspect-[16/9] md:aspect-[21/9] rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-card" data-media-guard>
+          <img src="fleet-lineup.jpg" alt="Full private fleet lineup in Las Terrenas — minivans, shuttle vans and group bus" draggable="false" onerror="StudioMogli.showImageFallback(this, 'Full Private Fleet Lineup')" class="w-full h-full object-cover pointer-events-none" />
+          <div class="img-fallback hidden absolute inset-0 z-[1] bg-gradient-to-r from-cobalt-soft to-mist flex-col items-center justify-center p-6 text-center" aria-hidden="true">
+            <span class="img-fallback-label text-xs font-bold uppercase tracking-widest text-cobalt">Full Private Fleet Lineup</span>
+          </div>
+          <div class="absolute inset-0 z-[2] bg-gradient-to-t from-aviation/80 via-aviation/20 to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 z-[3] flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <span class="inline-block bg-cobalt text-white text-[10px] font-bold uppercase tracking-[0.16em] px-2.5 py-1 rounded-md mb-2" data-i18n="lineup_badge">Verified Fleet</span>
+              <h3 class="font-heading text-lg sm:text-2xl font-bold text-white leading-tight" data-i18n="lineup_title">Solo Travelers to 15+ Guest Groups — Private Vehicles Only</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Vehicle Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: VIP Minivan -->
+        <article class="reveal bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-card flex flex-col justify-between group">
+          <div>
+            <div class="media-protected relative aspect-[16/10] bg-mist overflow-hidden border-b border-slate-100" data-media-guard>
+              <img src="fleet-sienna-villa.jpg" alt="VIP Private Minivan Toyota Sienna" draggable="false" onerror="StudioMogli.showImageFallback(this, 'VIP Private Minivan')" class="w-full h-full object-cover pointer-events-none transition-transform duration-500 group-hover:scale-[1.03]" />
+              <div class="img-fallback hidden absolute inset-0 z-[1] bg-cobalt-soft flex-col items-center justify-center p-4 text-center" aria-hidden="true">
+                <span class="img-fallback-label text-xs font-bold uppercase tracking-wider text-cobalt">VIP Private Minivan</span>
+              </div>
+              <span class="absolute top-3 left-3 z-[3] bg-aviation/90 backdrop-blur text-white text-[11px] font-bold px-2.5 py-1 rounded-lg tabular-nums" data-i18n="v1_cap">1–6 Guests</span>
+            </div>
+            <div class="p-5 pb-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-cobalt">Toyota Sienna</p>
+              <h3 class="font-heading text-lg font-bold text-aviation mt-1" data-i18n="v1_title">VIP Private Minivan</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed" data-i18n="v1_desc">Smooth highway comfort for couples, families, and executive villa pickups with roomy luggage capacity.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4 pt-3.5 border-t border-slate-100">
+                <span class="text-[11px] font-semibold text-slate-700 bg-mist px-2.5 py-1 rounded-md" data-i18n="spec_ac">Cold A/C</span>
+                <span class="text-[11px] font-semibold text-slate-700 bg-mist px-2.5 py-1 rounded-md" data-i18n="spec_private">100% Private</span>
+                <span class="text-[11px] font-semibold text-slate-700 bg-mist px-2.5 py-1 rounded-md" data-i18n="spec_luggage">Large Trunk</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-5 pt-4">
+            <a href="https://wa.me/18294677596" data-wa-type="fleet" data-wa-key="v1" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-wa hover:bg-wa-hover text-white text-sm font-bold py-3 px-4 rounded-xl transition min-h-[44px]" data-i18n="fleet_cta">
+              Quote This Vehicle →
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 2: Executive Group Van -->
+        <article class="reveal bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-card flex flex-col justify-between group">
+          <div>
+            <div class="media-protected relative aspect-[16/10] bg-mist overflow-hidden border-b border-slate-100" data-media-guard>
+              <img src="fleet-hyundai-white.jpg" alt="Executive Group Van White Hyundai H1" draggable="false" onerror="StudioMogli.showImageFallback(this, 'Executive Group Van')" class="w-full h-full object-cover pointer-events-none transition-transform duration-500 group-hover:scale-[1.03]" />
+              <div class="img-fallback hidden absolute inset-0 z-[1] bg-cobalt-soft flex-col items-center justify-center p-4 text-center" aria-hidden="true">
+                <span class="img-fallback-label text-xs font-bold uppercase tracking-wider text-cobalt">Executive Group Van</span>
+              </div>
+              <span class="absolute top-3 left-3 z-[3] bg-aviation/90 backdrop-blur text-white text-[11px] font-bold px-2.5 py-1 rounded-lg tabular-nums" data-i18n="v2_cap">1–10 Guests</span>
+            </div>
+            <div class="p-5 pb-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-cobalt">Hyundai H1 White</p>
+              <h3 class="font-heading text-lg font-bold text-aviation mt-1" data-i18n="v2_title">Executive Group Van</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed" data-i18n="v2_desc">Clean, spacious cabin built for larger families, friend groups, and airport arrivals with extra suitcases.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4 pt-3.5 border-t border-slate-100">
+                <span class="text-[11px] font-semibold text-slate-700 bg-mist px-2.5 py-1 rounded-md" data-i18n="spec_ac">Cold A/C</span>
+                <span class="text-[11px] font-semibold text-slate-700 bg-mist px-2.5 py-1 rounded-md" data-i18n="spec_private">100% Private</span>
+                <span class="text-[11px] font-semibold text-slate-700 bg-mist px-2.5 py-1 rounded-md" data-i18n="spec_extra_bags">Extra Luggage</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-5 pt-4">
+            <a href="https://wa.me/18294677596" data-wa-type="fleet" data-wa-key="v2" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-wa hover:bg-wa-hover text-white text-sm font-bold py-3 px-4 rounded-xl transition min-h-[44px]" data-i18n="fleet_cta">
+              Quote This Vehicle →
+            </a>
+          </div>
+        </article>
+
+        <!-- Card 3: Airport Shuttle Van -->
+        <article class="reveal bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-card flex flex-col justify-between group">
+          <div>
+            <div class="media-protected relative aspect-[16/10] bg-mist overflow-hidden border-b border-slate-100" data-media-guard>
+              <img src="fleet-hyundai-silver.jpg" alt="Airport Shuttle Van Silver Hyundai H1" draggable="false" onerror="StudioMogli.showImageFallback(this, 'Airport Shuttle Van')" class="w-full h-full object-cover pointer-events-none transition-transform duration-500 group-hover:scale-[1.03]" />
+              <div class="img-fallback hidden absolute inset-0 z-[1] bg-cobalt-soft flex-col items-center justify-center p-4 text-center" aria-hidden="true">
+                <span class="img-fallback-label text-xs font-bold uppercase tracking-wider text-cobalt">Airport Shuttle Van</span>
+              </div>
+              <span class="absolute top-3 left-3 z-[3] bg-aviation/90 backdrop-blur text-white text-[11px] font-bold px-2.5 py-1 rounded-lg tabular-nums" data-i18n="v3_cap">1–10 Guests</span>
+            </div>
+            <div class="p-5 pb-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-cobalt">Hyundai H1 Turismo</p>
+              <h3 class="font-heading text-lg font-bold text-aviation mt-1" data-i18n="v3_title">Airport Shuttle Van</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed" data-i18n="v3_desc">Licensed tourist shuttle ideal for multi-airport routes, resort transfers, and regional Samaná rides.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4 pt-3.5 border-t border-slate-100">
+                <span class="text-[11px] font-semibold text-slate-700 bg-mist px-2.5 py-1 rounded-md" data-i18n="spec_ac">Cold A/C</span>
+                <span class="text-[11px] font-semibold text-slate-700 bg-mist px-2.5 py-1 rounded-md" data-i18n="spec_licensed">Tourism Licensed</span>
+                <span class="text-[11px] font-semibold text-slate-700 bg-mist px-2.5 py-1 rounded-md" data-i18n="spec_extra_bags">Extra Luggage</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-5 pt-4">
+            <a href="https://wa.me/18294677596" data-wa-type="fleet" data-wa-key="v3" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-wa hover:bg-wa-hover text-white text-sm font-bold py-3 px-4 rounded-xl transition min-h-[44px]" data-i18n="fleet_cta">
+              Quote This Vehicle →
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Dark Aviation Slate 24/7 Late-Night Arrivals Block -->
+      <div id="night-ops" class="reveal mt-8 bg-aviation rounded-2xl overflow-hidden border border-slate-800 shadow-elevated grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div class="lg:col-span-6 media-protected relative min-h-[240px] sm:min-h-[300px]" data-media-guard>
+          <img src="fleet-sienna-night.jpg" alt="24/7 late-night airport transfer vehicle waiting under illuminated canopy" draggable="false" onerror="StudioMogli.showImageFallback(this, '24/7 Night Operations')" class="w-full h-full object-cover pointer-events-none" />
+          <div class="img-fallback hidden absolute inset-0 z-[1] bg-aviation-light flex-col items-center justify-center p-6 text-center" aria-hidden="true">
+            <span class="img-fallback-label text-xs font-bold uppercase tracking-widest text-cobalt-soft">24/7 Night Operations</span>
+          </div>
+        </div>
+        <div class="lg:col-span-6 p-6 sm:p-9 flex flex-col justify-center">
+          <span class="inline-flex items-center gap-2 self-start bg-cobalt/25 border border-cobalt/50 text-blue-200 text-[11px] font-bold uppercase tracking-[0.16em] px-3 py-1 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-300 animate-pulse-dot"></span>
+            <span data-i18n="night_badge">24/7 Flight Operations</span>
+          </span>
+          <h3 class="font-heading text-2xl sm:text-[30px] font-extrabold text-white leading-tight mt-4" data-i18n="night_title">
+            Delayed or Midnight Landing? Open 24 Hours, 7 Days a Week.
+          </h3>
+          <p class="text-sm sm:text-[15px] text-slate-300 mt-3 leading-relaxed" data-i18n="night_desc">
+            Red-eye into Santo Domingo or a late-evening touchdown at El Catey? Send your flight number before departure and Mr. Carlos will be waiting at arrivals — even at 2:00 AM.
+          </p>
+          <div class="mt-6">
+            <a href="https://wa.me/18294677596" data-wa-type="night" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.98] text-white text-sm font-bold px-5 py-3.5 rounded-xl shadow-lg shadow-wa/25 transition min-h-[48px]" data-i18n="night_cta">
+              Schedule Night / Early Pickup on WhatsApp →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book Direct with Mr. Carlos Spotlight & Google Reviews -->
+  <section id="mr-carlos" class="py-14 sm:py-20 bg-white border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- Spotlight Card -->
+      <div class="reveal bg-mist border border-slate-200 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-card">
+        <div class="lg:col-span-5 media-protected relative min-h-[300px] sm:min-h-[360px] bg-slate-200" data-media-guard>
+          <img src="driver-carlos.jpg" alt="Yan Carlos Piantini (Mr. Carlos) beside his white private airport transfer minivan" draggable="false" onerror="StudioMogli.showImageFallback(this, 'Yan Carlos Piantini — Mr. Carlos')" class="w-full h-full object-cover object-top pointer-events-none" />
+          <div class="img-fallback hidden absolute inset-0 z-[1] bg-cobalt-soft flex-col items-center justify-center p-6 text-center" aria-hidden="true">
+            <span class="img-fallback-label text-xs font-bold uppercase tracking-widest text-cobalt">Yan Carlos Piantini</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-center">
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cobalt" data-i18n="carlos_eyebrow">Your Direct Local Driver</p>
+          <h2 class="font-heading text-2xl sm:text-[34px] font-extrabold text-aviation leading-tight mt-2" data-i18n="carlos_title">
+            Book Direct with Mr. Carlos
+          </h2>
+          <p class="text-sm sm:text-[15px] text-slate-600 mt-3 leading-relaxed" data-i18n="carlos_bio">
+            Skip faceless call centers and directory commissions. When you message TAXI LAS TERRENAS AIRPORT, you communicate directly with <strong class="text-aviation font-semibold">Yan Carlos Piantini</strong> — trusted by travelers for calm, safe highway driving, spotless interiors, and punctual pickups across Las Terrenas and Samaná.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-slate-200/90 text-xs">
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+              <p class="font-bold uppercase tracking-wider text-slate-400 text-[10px]" data-i18n="carlos_meta_base">Base Location</p>
+              <p class="font-semibold text-aviation mt-1">C. Duarte, Las Terrenas 32200</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+              <p class="font-bold uppercase tracking-wider text-slate-400 text-[10px]" data-i18n="carlos_meta_hours">Operating Hours</p>
+              <p class="font-semibold text-aviation mt-1" data-i18n="carlos_meta_hours_val">Open 24/7 (Mon–Sun)</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-3.5">
+              <p class="font-bold uppercase tracking-wider text-slate-400 text-[10px]" data-i18n="carlos_meta_phone">Direct WhatsApp</p>
+              <a href="tel:+18294677596" class="font-bold text-cobalt hover:underline mt-1 block tabular-nums">+1 (829) 467-7596</a>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a href="https://wa.me/18294677596" data-wa-type="general" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.98] text-white text-sm font-bold px-5 py-3.5 rounded-xl shadow-md shadow-wa/25 transition min-h-[48px]" data-i18n="carlos_cta">
+              Message Mr. Carlos on WhatsApp →
+            </a>
+            <a href="https://maps.app.goo.gl/mq5Vq3bprLgyo1PP9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-cobalt-soft border border-slate-200 hover:border-cobalt/40 text-aviation text-sm font-semibold px-4 py-3.5 rounded-xl transition min-h-[48px]" data-i18n="carlos_maps">
+              Google Maps Profile ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Review Highlight Cards -->
+      <div class="mt-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 reveal">
+          <div>
+            <div class="inline-flex items-center gap-2">
+              <span class="text-amber-500 text-sm" aria-hidden="true">★★★★★</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-cobalt" data-i18n="rev_eyebrow">4.8 / 5.0 · 37 Google Reviews</span>
+            </div>
+            <h3 class="font-heading text-2xl sm:text-[28px] font-extrabold text-aviation mt-1" data-i18n="rev_title">Why Travelers Choose Mr. Carlos</h3>
+          </div>
+          <a href="https://maps.app.goo.gl/mq5Vq3bprLgyo1PP9" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-cobalt hover:text-cobalt-hover transition-colors" data-i18n="rev_all_link">
+            View All 37 Reviews on Google Maps →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="reveal bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-amber-500 text-sm" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-cobalt bg-cobalt-soft px-2.5 py-1 rounded-full" data-i18n="rev1_tag">Safe &amp; Spotless</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed" data-i18n="rev1_text">
+                "Mr. Carlos is a careful, calm driver with an immaculate, cold A/C vehicle. After a long international flight, having a clean private van waiting made our drive to Las Terrenas effortless."
+              </p>
+            </div>
+            <p class="text-xs font-semibold text-slate-400 mt-4 pt-3 border-t border-slate-100" data-i18n="rev_verified">Verified Google Feedback</p>
+          </article>
+
+          <article class="reveal bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-amber-500 text-sm" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-cobalt bg-cobalt-soft px-2.5 py-1 rounded-full" data-i18n="rev2_tag">Easy WhatsApp Booking</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed" data-i18n="rev2_text">
+                "Texted our flight number and destination on WhatsApp days before landing. Mr. Carlos confirmed immediately, tracked our arrival, and greeted us with a warm smile right on time."
+              </p>
+            </div>
+            <p class="text-xs font-semibold text-slate-400 mt-4 pt-3 border-t border-slate-100" data-i18n="rev_verified">Verified Google Feedback</p>
+          </article>
+
+          <article class="reveal bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-amber-500 text-sm" aria-label="5 out of 5 stars">★★★★★</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-cobalt bg-cobalt-soft px-2.5 py-1 rounded-full" data-i18n="rev3_tag">Fair Direct Pricing</span>
+              </div>
+              <p class="text-sm text-slate-700 leading-relaxed" data-i18n="rev3_text">
+                "Booking direct instead of going through hotel desks or apps saved us money with zero surprises. Friendly, reliable service for both our airport transfer and local rides around town."
+              </p>
+            </div>
+            <p class="text-xs font-semibold text-slate-400 mt-4 pt-3 border-t border-slate-100" data-i18n="rev_verified">Verified Google Feedback</p>
+          </article>
+        </div>
+
+        <div class="mt-7 text-center reveal">
+          <a href="https://maps.app.goo.gl/mq5Vq3bprLgyo1PP9" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-aviation hover:bg-aviation-light text-white text-sm font-bold px-6 py-3.5 rounded-xl shadow-card transition min-h-[48px]" data-i18n="rev_all_cta">
+            View All 37 Reviews on Google Maps →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deep Aviation Slate Footer -->
+  <footer class="bg-aviation text-white pt-14 pb-28 md:pb-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <div class="md:col-span-5">
+          <p class="font-heading font-extrabold text-lg tracking-tight text-white">TAXI LAS TERRENAS AIRPORT</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-blue-300 mt-1" data-i18n="footer_driver">Yan Carlos Piantini ("Mr. Carlos")</p>
+          <p class="text-sm text-slate-300 mt-3.5 leading-relaxed max-w-sm" data-i18n="footer_about">
+            Direct 24/7 private airport transfers connecting AZS, SDQ, POP, LRM &amp; PUJ with Las Terrenas and Samaná — zero middleman fees.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5 text-sm text-slate-300">
+          <p class="text-xs font-bold uppercase tracking-wider text-white mb-2" data-i18n="footer_contact_title">Direct Contact</p>
+          <p class="flex items-start gap-2">
+            <span class="text-blue-400 mt-0.5">●</span>
+            <span>C. Duarte, Las Terrenas 32200, Dominican Republic</span>
+          </p>
+          <p class="flex items-center gap-2">
+            <span class="text-blue-400">●</span>
+            <a href="tel:+18294677596" class="font-bold text-white hover:text-blue-300 transition tabular-nums">+1 (829) 467-7596</a>
+          </p>
+          <p class="flex items-center gap-2">
+            <span class="text-blue-400">●</span>
+            <span data-i18n="footer_hours">Open 24 Hours · Monday – Sunday</span>
+          </p>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <a href="https://wa.me/18294677596" data-wa-type="general" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover text-white text-sm font-bold px-4 py-3 rounded-xl transition min-h-[46px]" data-i18n="footer_wa_cta">
+            WhatsApp Mr. Carlos →
+          </a>
+          <a href="https://maps.app.goo.gl/mq5Vq3bprLgyo1PP9" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold px-4 py-3 rounded-xl transition min-h-[46px]" data-i18n="footer_maps_cta">
+            Google Maps (4.8 ★) ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 text-center sm:text-left">
+        <p>© <span id="year"></span> TAXI LAS TERRENAS AIRPORT. <span data-i18n="footer_rights">All rights reserved.</span></p>
+        <a href="https://studiomogli.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-blue-400/50 text-slate-300 hover:text-white transition">
+          <span data-i18n="credit_prefix">Engineered by</span>
+          <span class="font-bold text-white tracking-wide">Studio Mogli</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Dock -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 pt-2.5 sticky-safe shadow-[0_-8px_24px_rgba(11,21,40,0.1)]">
+    <div class="flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p id="sticky-fare" class="font-heading text-sm font-extrabold text-aviation tabular-nums truncate">From $80</p>
+        <p class="text-[11px] font-semibold text-cobalt truncate" data-i18n="sticky_sub">24/7 Direct · Mr. Carlos</p>
+      </div>
+      <a href="https://wa.me/18294677596" data-wa-type="sticky" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover active:scale-[0.98] text-white text-sm font-bold px-4 py-3 rounded-xl shadow-md shadow-wa/30 shrink-0 transition min-h-[46px]">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.02c0 1.766.461 3.49 1.337 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.02C22.053 6.494 17.555 2 12.031 2zm5.847 14.234c-.246.693-1.44 1.326-1.984 1.409-.506.077-1.158.109-1.869-.117-.431-.137-.986-.32-1.693-.625-2.976-1.285-4.92-4.293-5.069-4.492-.148-.199-1.21-1.61-1.21-3.071 0-1.461.766-2.18 1.038-2.478.272-.298.594-.373.792-.373.198 0 .396.002.57.011.183.009.429-.07.671.512.247.595.841 2.056.915 2.205.074.149.124.323.025.521-.099.198-.149.323-.297.496-.149.174-.313.389-.446.521-.148.148-.303.309-.13.607.173.298.771 1.273 1.655 2.062 1.137 1.014 2.096 1.328 2.393 1.477.297.149.47.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.732.817 2.03.966.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/>
+        </svg>
+        <span data-i18n="sticky_cta">WhatsApp Mr. Carlos</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Root-Level Portal Overlays -->
+  <div id="sm-overlay-backdrop" aria-hidden="true"></div>
+
+  <!-- Route Picker Sheet -->
+  <div id="sm-route-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title-route" class="sm-portal-sheet bg-white border-t md:border border-slate-200 shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-slate-200 mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-slate-100">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-cobalt" data-i18n="form_eyebrow">Direct WhatsApp Dispatch</p>
+        <h3 id="sheet-title-route" class="font-heading text-lg font-bold text-aviation mt-0.5" data-i18n="form_route_label">Airport / Route</h3>
+      </div>
+      <button type="button" onclick="StudioMogli.closeAllPickers()" aria-label="Close" class="w-9 h-9 rounded-full bg-mist hover:bg-slate-200 text-aviation inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="route-options" role="listbox" class="flex flex-col gap-2"></div>
+  </div>
+
+  <!-- Passengers Picker Sheet -->
+  <div id="sm-pax-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title-pax" class="sm-portal-sheet bg-white border-t md:border border-slate-200 shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-slate-200 mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-3.5 border-b border-slate-100">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-cobalt" data-i18n="form_eyebrow">Direct WhatsApp Dispatch</p>
+        <h3 id="sheet-title-pax" class="font-heading text-lg font-bold text-aviation mt-0.5" data-i18n="form_pax_label">Passengers</h3>
+      </div>
+      <button type="button" onclick="StudioMogli.closeAllPickers()" aria-label="Close" class="w-9 h-9 rounded-full bg-mist hover:bg-slate-200 text-aviation inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="pax-options" role="listbox" class="flex flex-col gap-2"></div>
+  </div>
+
+  <!-- Local-Timezone Mini Calendar Sheet -->
+  <div id="sm-date-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title-date" class="sm-portal-sheet bg-white border-t md:border border-slate-200 shadow-sheet p-5 md:p-6">
+    <div class="w-10 h-1 rounded-full bg-slate-200 mx-auto mb-4 md:hidden"></div>
+    <div class="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-slate-100">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-cobalt" data-i18n="form_eyebrow">Direct WhatsApp Dispatch</p>
+        <h3 id="sheet-title-date" class="font-heading text-lg font-bold text-aviation mt-0.5" data-i18n="form_date_label">Date (Optional)</h3>
+      </div>
+      <button type="button" onclick="StudioMogli.closeAllPickers()" aria-label="Close" class="w-9 h-9 rounded-full bg-mist hover:bg-slate-200 text-aviation inline-flex items-center justify-center transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between mb-3">
+      <button type="button" id="cal-prev" onclick="StudioMogli.changeMonth(-1)" aria-label="Previous month" class="w-9 h-9 rounded-lg border border-slate-200 hover:border-cobalt hover:text-cobalt inline-flex items-center justify-center text-aviation transition disabled:opacity-30 disabled:pointer-events-none">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+      </button>
+      <p id="cal-month-label" class="font-heading text-sm font-bold text-aviation capitalize"></p>
+      <button type="button" id="cal-next" onclick="StudioMogli.changeMonth(1)" aria-label="Next month" class="w-9 h-9 rounded-lg border border-slate-200 hover:border-cobalt hover:text-cobalt inline-flex items-center justify-center text-aviation transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+      </button>
+    </div>
+
+    <div id="cal-weekdays" class="grid grid-cols-7 gap-1 text-center mb-1.5"></div>
+    <div id="cal-days" class="grid grid-cols-7 gap-1"></div>
+
+    <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+      <button type="button" onclick="StudioMogli.clearDate()" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:bg-mist transition" data-i18n="cal_clear">Clear</button>
+      <button type="button" onclick="StudioMogli.selectToday()" class="px-3.5 py-2 rounded-lg text-xs font-bold text-cobalt bg-cobalt-soft hover:bg-cobalt hover:text-white transition" data-i18n="cal_today">Today</button>
+    </div>
+  </div>
+
+  <!-- Application Runtime -->
+  <script>
+    window.StudioMogli = (function () {
+      'use strict';
+
+      try {
+        console.log(
+          '%c STUDIO MOGLI %c TAXI LAS TERRENAS AIRPORT — https://studiomogli.com ',
+          'background:#0052CC;color:#FFFFFF;font-weight:700;padding:4px 8px;border-radius:4px 0 0 4px;',
+          'background:#F4F7FB;color:#0B1528;padding:4px 8px;border:1px solid #E2E8F0;border-radius:0 4px 4px 0;'
+        );
+      } catch (_) {}
+
+      const WHATSAPP_BASE = 'https://wa.me/18294677596';
+      const STORAGE_KEY = 'lt_carlos_lang';
+
+      const SPANISH_TIMEZONES = new Set([
+        'America/Santo_Domingo', 'America/Mexico_City', 'Europe/Madrid',
+        'America/Bogota', 'America/Lima', 'America/Santiago',
+        'America/Argentina/Buenos_Aires', 'America/Caracas', 'America/Guatemala',
+        'America/Tegucigalpa', 'America/Managua', 'America/Costa_Rica',
+        'America/Panama', 'America/Havana', 'America/Puerto_Rico',
+        'America/Guayaquil', 'America/La_Paz', 'America/Asuncion',
+        'America/Montevideo', 'America/El_Salvador', 'Atlantic/Canary'
+      ]);
+
+      const todayLocal = (function () {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      })();
+
+      let currentLang = 'en';
+      let activePicker = null;
+      let selectedRoute = 'azs';
+      let selectedPax = '1-3';
+      let selectedDate = null;
+      let calViewYear = todayLocal.getFullYear();
+      let calViewMonth = todayLocal.getMonth();
+
+      const ROUTE_OPTIONS = [
+        {
+          id: 'azs',
+          code: 'AZS',
+          priceUsd: 80,
+          en: { label: 'El Catey (AZS) ↔ Las Terrenas', fare: 'From $80 USD', shortFare: 'From $80', meta: '~35 min · Closest airport' },
+          es: { label: 'El Catey (AZS) ↔ Las Terrenas', fare: 'Desde $80 USD', shortFare: 'Desde $80', meta: '~35 min · Aeropuerto más cercano' }
+        },
+        {
+          id: 'sdq',
+          code: 'SDQ',
+          priceUsd: 170,
+          en: { label: 'Santo Domingo / Airport (SDQ) ↔ Las Terrenas', fare: 'From $170 USD', shortFare: 'From $170', meta: '~2–2.5 hrs · SDQ & City Center' },
+          es: { label: 'Santo Domingo / Aeropuerto (SDQ) ↔ Las Terrenas', fare: 'Desde $170 USD', shortFare: 'Desde $170', meta: '~2–2.5 hrs · SDQ y Centro' }
+        },
+        {
+          id: 'pop',
+          code: 'POP',
+          priceUsd: 180,
+          en: { label: 'Puerto Plata (POP) ↔ Las Terrenas', fare: 'From $180 USD', shortFare: 'From $180', meta: '~2.5 hrs · North Coast' },
+          es: { label: 'Puerto Plata (POP) ↔ Las Terrenas', fare: 'Desde $180 USD', shortFare: 'Desde $180', meta: '~2.5 hrs · Costa Norte' }
+        },
+        {
+          id: 'lrm',
+          code: 'LRM',
+          priceUsd: 280,
+          en: { label: 'La Romana (LRM) ↔ Las Terrenas', fare: 'From $280 USD', shortFare: 'From $280', meta: '~3 hrs · Airport & Port' },
+          es: { label: 'La Romana (LRM) ↔ Las Terrenas', fare: 'Desde $280 USD', shortFare: 'Desde $280', meta: '~3 hrs · Aeropuerto y Puerto' }
+        },
+        {
+          id: 'puj',
+          code: 'PUJ',
+          priceUsd: 350,
+          en: { label: 'Punta Cana (PUJ) ↔ Las Terrenas', fare: 'From $350 USD', shortFare: 'From $350', meta: '~3.5–4 hrs · Direct cross-island' },
+          es: { label: 'Punta Cana (PUJ) ↔ Las Terrenas', fare: 'Desde $350 USD', shortFare: 'Desde $350', meta: '~3.5–4 hrs · Directo puerta a puerta' }
+        },
+        {
+          id: 'local',
+          code: 'LT',
+          priceUsd: null,
+          en: { label: 'Local Las Terrenas & Samaná Ride', fare: 'Direct WhatsApp Quote', shortFare: 'Direct Quote', meta: 'Beaches, hotels, Las Galeras & Samaná' },
+          es: { label: 'Traslado Local Las Terrenas y Samaná', fare: 'Cotización Directa WhatsApp', shortFare: 'Cotizar Directo', meta: 'Playas, hoteles, Las Galeras y Samaná' }
+        }
+      ];
+
+      const PAX_OPTIONS = [
+        {
+          id: '1-3',
+          badge: '1–3',
+          en: { label: '1–3 Passengers', meta: 'VIP Private Minivan (Toyota Sienna)' },
+          es: { label: '1–3 Pasajeros', meta: 'Minivan VIP Privada (Toyota Sienna)' }
+        },
+        {
+          id: '4-6',
+          badge: '4–6',
+          en: { label: '4–6 Passengers', meta: 'Spacious Minivan or Group Van' },
+          es: { label: '4–6 Pasajeros', meta: 'Minivan Amplia o Van Grupal' }
+        },
+        {
+          id: '7-10',
+          badge: '7–10',
+          en: { label: '7–10 Passengers', meta: 'Executive Hyundai H1 Van' },
+          es: { label: '7–10 Pasajeros', meta: 'Van Ejecutiva Hyundai H1' }
+        },
+        {
+          id: '11+',
+          badge: '11+',
+          en: { label: '11+ Large Group', meta: 'Multi-Vehicle Fleet or Group Bus' },
+          es: { label: '11+ Grupo Grande', meta: 'Flota Múltiple o Minibús Grupal' }
+        }
+      ];
+
+      const MONTHS = {
+        en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        es: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
+      };
+
+      const WEEKDAYS = {
+        en: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+        es: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá']
+      };
+
+      const I18N = {
+        en: {
+          nav_fares: 'Airport Fares',
+          nav_fleet: 'Private Fleet',
+          nav_night: '24/7 Arrivals',
+          nav_reviews: 'Mr. Carlos & Reviews',
+          nav_whatsapp: 'WhatsApp',
+
+          hero_trust_pill: '37 Google Reviews · Open 24/7 · Direct Driver Rate ↗',
+          hero_headline: 'Direct Las Terrenas Airport Transfers. <span class="text-cobalt">Zero Middleman Fees.</span>',
+          hero_subheadline: 'Book directly with <strong class="text-aviation font-semibold">Yan Carlos Piantini ("Mr. Carlos")</strong>. Share your flight number on WhatsApp for pre-confirmed 24/7 pickups across all 5 Dominican airports in spotless, air-conditioned private vehicles.',
+          hero_tag_route: 'El Catey ↔ Las Terrenas',
+          hero_tag_fare: 'From $80 USD',
+          hero_tag_direct: 'Private Vehicle',
+
+          form_eyebrow: 'Direct WhatsApp Dispatch',
+          form_title: 'Lock In Your Pickup',
+          form_badge: 'Open 24/7',
+          form_route_label: 'Airport / Route',
+          form_pax_label: 'Passengers',
+          form_date_label: 'Date (Optional)',
+          form_date_placeholder: 'Select date',
+          form_flight_label: 'Flight Number (Optional)',
+          form_flight_placeholder: 'e.g. AA 1420 / JB 809',
+          form_estimate_label: 'Starting Reference Fare',
+          form_estimate_local_label: 'Custom Local Fare',
+          form_estimate_sub: 'Per private vehicle · Direct with Mr. Carlos',
+          form_cta: 'Reserve Direct on WhatsApp',
+          form_note: 'Instant confirmation · Zero platform commissions',
+
+          val_1_title: 'Zero Agency Commission',
+          val_1_desc: 'Direct driver pricing — no third-party booking markups.',
+          val_2_title: 'Flight-Tracked 24/7 Pickups',
+          val_2_desc: 'Send your flight code once; Mr. Carlos confirms before you fly.',
+          val_3_title: 'Spotless Private A/C Fleet',
+          val_3_desc: 'Dedicated Toyota Siennas & Hyundai vans — never shared.',
+
+          fares_eyebrow: 'Transparent Direct Fares',
+          fares_title: '5-Airport Direct Boarding Pass Rates',
+          fares_subtitle: 'Door-to-door private transfers connecting every major Dominican airport directly to your hotel, villa, or Airbnb in Las Terrenas. Tap any route to reserve directly with Mr. Carlos.',
+          fares_badge: 'Per Private Vehicle · USD',
+          bp_from_label: 'Starting Fare',
+          bp_cta: 'Book WhatsApp →',
+          bp_azs_tag: 'Closest · ~35 min',
+          bp_azs_title: 'El Catey Airport ↔ Las Terrenas',
+          bp_azs_desc: 'Samaná International (AZS). Fast, direct private pickup right outside arrivals.',
+          bp_azs_price: 'From $80',
+          bp_sdq_tag: 'Most Popular',
+          bp_sdq_title: 'Santo Domingo / Airport ↔ Las Terrenas',
+          bp_sdq_desc: 'Las Américas (SDQ) & Santo Domingo Centro (~2–2.5 hrs via Scenic Atlantic Blvd).',
+          bp_sdq_price: 'From $170',
+          bp_pop_tag: 'North Coast · ~2.5h',
+          bp_pop_title: 'Puerto Plata Airport ↔ Las Terrenas',
+          bp_pop_desc: 'Gregorio Luperón (POP). Comfortable coastal drive straight to your villa.',
+          bp_pop_price: 'From $180',
+          bp_lrm_tag: 'Direct · ~3 hrs',
+          bp_lrm_title: 'La Romana Airport ↔ Las Terrenas',
+          bp_lrm_desc: 'La Romana (LRM) & cruise port private transfers with generous luggage capacity.',
+          bp_lrm_price: 'From $280',
+          bp_puj_tag: 'Cross-Island · ~3.5–4 hrs',
+          bp_puj_title: 'Punta Cana Airport ↔ Las Terrenas',
+          bp_puj_desc: 'Punta Cana International (PUJ) & Bávaro resorts. Smooth cross-island highway ride with optional rest stops on request.',
+          bp_puj_price: 'From $350',
+
+          local_banner_title: 'Local Las Terrenas & Samaná Rides',
+          local_banner_desc: 'Playa Bonita, Playa Cosón, El Portillo, El Limón, Las Galeras & restaurant pickups · Direct WhatsApp Quote.',
+          local_banner_cta: 'Direct WhatsApp Quote →',
+          fares_disclaimer: '<svg class="w-4 h-4 text-cobalt shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg><span>Starting reference fares per private vehicle. Final rate for Santo Domingo airport/city, group size, or hotel location confirmed directly on WhatsApp.</span>',
+
+          fleet_eyebrow: 'Real Multi-Vehicle Capacity',
+          fleet_title: 'Clean, Private Vehicles Ready Around the Clock',
+          fleet_subtitle: 'Whether you are landing solo, traveling with family and extra suitcases, or coordinating a 15-guest group, every transfer is 100% private with strong A/C.',
+          lineup_badge: 'Verified Fleet',
+          lineup_title: 'Solo Travelers to 15+ Guest Groups — Private Vehicles Only',
+          v1_cap: '1–6 Guests',
+          v1_title: 'VIP Private Minivan',
+          v1_desc: 'Smooth highway comfort for couples, families, and executive villa pickups with roomy luggage capacity.',
+          v2_cap: '1–10 Guests',
+          v2_title: 'Executive Group Van',
+          v2_desc: 'Clean, spacious cabin built for larger families, friend groups, and airport arrivals with extra suitcases.',
+          v3_cap: '1–10 Guests',
+          v3_title: 'Airport Shuttle Van',
+          v3_desc: 'Licensed tourist shuttle ideal for multi-airport routes, resort transfers, and regional Samaná rides.',
+          spec_ac: 'Cold A/C',
+          spec_private: '100% Private',
+          spec_luggage: 'Large Trunk',
+          spec_extra_bags: 'Extra Luggage',
+          spec_licensed: 'Tourism Licensed',
+          fleet_cta: 'Quote This Vehicle →',
+
+          night_badge: '24/7 Flight Operations',
+          night_title: 'Delayed or Midnight Landing? Open 24 Hours, 7 Days a Week.',
+          night_desc: 'Red-eye into Santo Domingo or a late-evening touchdown at El Catey? Send your flight number before departure and Mr. Carlos will be waiting at arrivals — even at 2:00 AM.',
+          night_cta: 'Schedule Night / Early Pickup on WhatsApp →',
+
+          carlos_eyebrow: 'Your Direct Local Driver',
+          carlos_title: 'Book Direct with Mr. Carlos',
+          carlos_bio: 'Skip faceless call centers and directory commissions. When you message TAXI LAS TERRENAS AIRPORT, you communicate directly with <strong class="text-aviation font-semibold">Yan Carlos Piantini</strong> — trusted by travelers for calm, safe highway driving, spotless interiors, and punctual pickups across Las Terrenas and Samaná.',
+          carlos_meta_base: 'Base Location',
+          carlos_meta_hours: 'Operating Hours',
+          carlos_meta_hours_val: 'Open 24/7 (Mon–Sun)',
+          carlos_meta_phone: 'Direct WhatsApp',
+          carlos_cta: 'Message Mr. Carlos on WhatsApp →',
+          carlos_maps: 'Google Maps Profile ↗',
+
+          rev_eyebrow: '4.8 / 5.0 · 37 Google Reviews',
+          rev_title: 'Why Travelers Choose Mr. Carlos',
+          rev_all_link: 'View All 37 Reviews on Google Maps →',
+          rev1_tag: 'Safe & Spotless',
+          rev1_text: '"Mr. Carlos is a careful, calm driver with an immaculate, cold A/C vehicle. After a long international flight, having a clean private van waiting made our drive to Las Terrenas effortless."',
+          rev2_tag: 'Easy WhatsApp Booking',
+          rev2_text: '"Texted our flight number and destination on WhatsApp days before landing. Mr. Carlos confirmed immediately, tracked our arrival, and greeted us with a warm smile right on time."',
+          rev3_tag: 'Fair Direct Pricing',
+          rev3_text: '"Booking direct instead of going through hotel desks or apps saved us money with zero surprises. Friendly, reliable service for both our airport transfer and local rides around town."',
+          rev_verified: 'Verified Google Feedback',
+          rev_all_cta: 'View All 37 Reviews on Google Maps →',
+
+          footer_driver: 'Yan Carlos Piantini ("Mr. Carlos")',
+          footer_about: 'Direct 24/7 private airport transfers connecting AZS, SDQ, POP, LRM & PUJ with Las Terrenas and Samaná — zero middleman fees.',
+          footer_contact_title: 'Direct Contact',
+          footer_hours: 'Open 24 Hours · Monday – Sunday',
+          footer_wa_cta: 'WhatsApp Mr. Carlos →',
+          footer_maps_cta: 'Google Maps (4.8 ★) ↗',
+          footer_rights: 'All rights reserved.',
+          credit_prefix: 'Engineered by',
+
+          sticky_sub: '24/7 Direct · Mr. Carlos',
+          sticky_cta: 'WhatsApp Mr. Carlos',
+
+          cal_clear: 'Clear',
+          cal_today: 'Today'
+        },
+
+        es: {
+          nav_fares: 'Tarifas Aeropuerto',
+          nav_fleet: 'Flota Privada',
+          nav_night: 'Llegadas 24/7',
+          nav_reviews: 'Mr. Carlos y Reseñas',
+          nav_whatsapp: 'WhatsApp',
+
+          hero_trust_pill: '37 Reseñas en Google · Abierto 24/7 · Tarifa Directa ↗',
+          hero_headline: 'Traslados Directos de Aeropuerto a Las Terrenas. <span class="text-cobalt">Sin Intermediarios.</span>',
+          hero_subheadline: 'Reserva directo con <strong class="text-aviation font-semibold">Yan Carlos Piantini ("Mr. Carlos")</strong>. Envía tu número de vuelo por WhatsApp para recogidas confirmadas 24/7 en los 5 aeropuertos de RD en vehículos privados impecables.',
+          hero_tag_route: 'El Catey ↔ Las Terrenas',
+          hero_tag_fare: 'Desde $80 USD',
+          hero_tag_direct: 'Vehículo Privado',
+
+          form_eyebrow: 'Despacho Directo por WhatsApp',
+          form_title: 'Asegura tu Recogida',
+          form_badge: 'Abierto 24/7',
+          form_route_label: 'Aeropuerto / Ruta',
+          form_pax_label: 'Pasajeros',
+          form_date_label: 'Fecha (Opcional)',
+          form_date_placeholder: 'Elegir fecha',
+          form_flight_label: 'Número de Vuelo (Opcional)',
+          form_flight_placeholder: 'ej. AA 1420 / JB 809',
+          form_estimate_label: 'Tarifa de Referencia Desde',
+          form_estimate_local_label: 'Tarifa Local Directa',
+          form_estimate_sub: 'Por vehículo privado · Directo con Mr. Carlos',
+          form_cta: 'Reservar Directo por WhatsApp',
+          form_note: 'Confirmación inmediata · Cero comisiones de plataforma',
+
+          val_1_title: 'Cero Comisiones de Agencia',
+          val_1_desc: 'Tarifa directa con el chofer — sin recargos de terceros.',
+          val_2_title: 'Recogidas 24/7 con Seguimiento',
+          val_2_desc: 'Envía tu vuelo una vez y Mr. Carlos confirma antes de viajar.',
+          val_3_title: 'Flota Privada Impecable con A/C',
+          val_3_desc: 'Toyota Sienna y vans Hyundai exclusivas — nunca compartidas.',
+
+          fares_eyebrow: 'Tarifas Directas Transparentes',
+          fares_title: 'Tarifas Directas de los 5 Aeropuertos',
+          fares_subtitle: 'Traslados privados puerta a puerta conectando cada aeropuerto principal con tu hotel, villa o Airbnb en Las Terrenas. Toca cualquier ruta para reservar directo con Mr. Carlos.',
+          fares_badge: 'Por Vehículo Privado · USD',
+          bp_from_label: 'Tarifa Desde',
+          bp_cta: 'Reservar WhatsApp →',
+          bp_azs_tag: 'Más Cercano · ~35 min',
+          bp_azs_title: 'Aeropuerto El Catey ↔ Las Terrenas',
+          bp_azs_desc: 'Samaná Internacional (AZS). Recogida privada rápida justo al salir de llegadas.',
+          bp_azs_price: 'Desde $80',
+          bp_sdq_tag: 'Más Popular',
+          bp_sdq_title: 'Santo Domingo / Aeropuerto ↔ Las Terrenas',
+          bp_sdq_desc: 'Las Américas (SDQ) y Santo Domingo Centro (~2–2.5 hrs por el Bulevar del Atlántico).',
+          bp_sdq_price: 'Desde $170',
+          bp_pop_tag: 'Costa Norte · ~2.5h',
+          bp_pop_title: 'Aeropuerto Puerto Plata ↔ Las Terrenas',
+          bp_pop_desc: 'Gregorio Luperón (POP). Viaje cómodo por la costa directo a tu alojamiento.',
+          bp_pop_price: 'Desde $180',
+          bp_lrm_tag: 'Directo · ~3 hrs',
+          bp_lrm_title: 'Aeropuerto La Romana ↔ Las Terrenas',
+          bp_lrm_desc: 'Traslados privados desde La Romana (LRM) y puerto de cruceros con amplio equipaje.',
+          bp_lrm_price: 'Desde $280',
+          bp_puj_tag: 'Puerta a Puerta · ~3.5–4 hrs',
+          bp_puj_title: 'Aeropuerto Punta Cana ↔ Las Terrenas',
+          bp_puj_desc: 'Punta Cana (PUJ) y hoteles de Bávaro. Trayecto cómodo en autopista con paradas opcionales si las solicitas.',
+          bp_puj_price: 'Desde $350',
+
+          local_banner_title: 'Traslados Locales en Las Terrenas y Samaná',
+          local_banner_desc: 'Playa Bonita, Playa Cosón, El Portillo, El Limón, Las Galeras y restaurantes · Cotización Directa por WhatsApp.',
+          local_banner_cta: 'Cotizar por WhatsApp →',
+          fares_disclaimer: '<svg class="w-4 h-4 text-cobalt shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg><span>Tarifas de referencia iniciales por vehículo privado. La tarifa final para aeropuerto/ciudad de Santo Domingo, tamaño del grupo o ubicación del hotel se confirma directo por WhatsApp.</span>',
+
+          fleet_eyebrow: 'Capacidad Real Multivehículo',
+          fleet_title: 'Vehículos Privados y Limpios Disponibles 24/7',
+          fleet_subtitle: 'Ya sea que viajes solo, en familia con maletas extras o en un grupo de 15+ personas, cada traslado es 100% privado con aire acondicionado frío.',
+          lineup_badge: 'Flota Verificada',
+          lineup_title: 'Desde Viajeros Solos Hasta Grupos de 15+ — Solo Vehículos Privados',
+          v1_cap: '1–6 Pasajeros',
+          v1_title: 'Minivan VIP Privada',
+          v1_desc: 'Confort suave en carretera para parejas, familias y recogidas en villas con amplio espacio de maletero.',
+          v2_cap: '1–10 Pasajeros',
+          v2_title: 'Van Ejecutiva de Grupo',
+          v2_desc: 'Cabina limpia y espaciosa para familias grandes, grupos de amigos y llegadas con equipaje extra.',
+          v3_cap: '1–10 Pasajeros',
+          v3_title: 'Van Shuttle de Aeropuerto',
+          v3_desc: 'Transporte turístico autorizado ideal para rutas de aeropuerto, resorts y recorridos en Samaná.',
+          spec_ac: 'A/C Frío',
+          spec_private: '100% Privado',
+          spec_luggage: 'Amplio Maletero',
+          spec_extra_bags: 'Equipaje Extra',
+          spec_licensed: 'Transporte Turismo',
+          fleet_cta: 'Cotizar Este Vehículo →',
+
+          night_badge: 'Operaciones de Vuelo 24/7',
+          night_title: '¿Vuelo Retrasado o de Madrugada? Abierto 24 Horas, los 7 Días.',
+          night_desc: '¿Aterrizas tarde en Santo Domingo o El Catey? Envía tu número de vuelo antes de salir y Mr. Carlos te estará esperando en llegadas, incluso a las 2:00 AM.',
+          night_cta: 'Agendar Recogida Nocturna por WhatsApp →',
+
+          carlos_eyebrow: 'Tu Chofer Local Directo',
+          carlos_title: 'Reserva Directo con Mr. Carlos',
+          carlos_bio: 'Olvida intermediarios y comisiones de directorios. Al escribir a TAXI LAS TERRENAS AIRPORT hablas directo con <strong class="text-aviation font-semibold">Yan Carlos Piantini</strong> — reconocido por los viajeros por su manejo seguro, vehículos impecables y puntualidad en Las Terrenas y Samaná.',
+          carlos_meta_base: 'Ubicación Base',
+          carlos_meta_hours: 'Horario',
+          carlos_meta_hours_val: 'Abierto 24/7 (Lun–Dom)',
+          carlos_meta_phone: 'WhatsApp Directo',
+          carlos_cta: 'Escribir a Mr. Carlos por WhatsApp →',
+          carlos_maps: 'Perfil en Google Maps ↗',
+
+          rev_eyebrow: '4.8 / 5.0 · 37 Reseñas en Google',
+          rev_title: 'Por Qué los Viajeros Eligen a Mr. Carlos',
+          rev_all_link: 'Ver las 37 Reseñas en Google Maps →',
+          rev1_tag: 'Seguro e Impecable',
+          rev1_text: '"Mr. Carlos maneja con mucha calma y seguridad, y su vehículo estaba impecable con aire bien frío. Después de un vuelo largo, tener una van privada esperando hizo todo muy fácil."',
+          rev2_tag: 'Reserva Fácil por WhatsApp',
+          rev2_text: '"Enviamos nuestro número de vuelo y destino por WhatsApp días antes. Mr. Carlos confirmó de inmediato, siguió nuestra llegada y nos recibió puntual con una gran sonrisa."',
+          rev3_tag: 'Tarifa Directa Justa',
+          rev3_text: '"Reservar directo sin intermediarios nos ahorró dinero y sin sorpresas. Servicio amable y confiable tanto para el aeropuerto como para viajes locales en Las Terrenas."',
+          rev_verified: 'Opinión Verificada en Google',
+          rev_all_cta: 'Ver las 37 Reseñas en Google Maps →',
+
+          footer_driver: 'Yan Carlos Piantini ("Mr. Carlos")',
+          footer_about: 'Traslados privados de aeropuerto 24/7 conectando AZS, SDQ, POP, LRM y PUJ con Las Terrenas y Samaná — sin comisiones de intermediarios.',
+          footer_contact_title: 'Contacto Directo',
+          footer_hours: 'Abierto 24 Horas · Lunes a Domingo',
+          footer_wa_cta: 'WhatsApp Mr. Carlos →',
+          footer_maps_cta: 'Google Maps (4.8 ★) ↗',
+          footer_rights: 'Todos los derechos reservados.',
+          credit_prefix: 'Desarrollado por',
+
+          sticky_sub: 'Directo 24/7 · Mr. Carlos',
+          sticky_cta: 'WhatsApp Mr. Carlos',
+
+          cal_clear: 'Limpiar',
+          cal_today: 'Hoy'
+        }
+      };
+
+      const FLEET_TEMPLATES = {
+        v1: {
+          en: "Hello Mr. Carlos! I'd like a quote for the VIP Private Minivan (Toyota Sienna, 1–6 guests) in Las Terrenas.",
+          es: '¡Hola Mr. Carlos! Quisiera cotizar la Minivan VIP Privada (Toyota Sienna, 1–6 pasajeros) en Las Terrenas.'
+        },
+        v2: {
+          en: "Hello Mr. Carlos! I'd like a quote for the Executive Group Van (White Hyundai H1, 1–10 guests) in Las Terrenas.",
+          es: '¡Hola Mr. Carlos! Quisiera cotizar la Van Ejecutiva de Grupo (Hyundai H1 Blanca, 1–10 pasajeros) en Las Terrenas.'
+        },
+        v3: {
+          en: "Hello Mr. Carlos! I'd like a quote for the Airport Shuttle Van (Silver Hyundai H1, 1–10 guests) in Las Terrenas.",
+          es: '¡Hola Mr. Carlos! Quisiera cotizar la Van Shuttle de Aeropuerto (Hyundai H1 Gris, 1–10 pasajeros) en Las Terrenas.'
+        }
+      };
+
+      function getStoredLang() {
+        try {
+          const val = window.localStorage.getItem(STORAGE_KEY);
+          return val === 'en' || val === 'es' ? val : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function saveStoredLang(lang) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, lang);
+        } catch (_) {}
+      }
+
+      function detectInitialLanguage() {
+        const saved = getStoredLang();
+        if (saved) return saved;
+
+        try {
+          const primary = (
+            (Array.isArray(navigator.languages) && navigator.languages.length > 0 && navigator.languages[0]) ||
+            navigator.language ||
+            ''
+          ).trim().toLowerCase();
+
+          if (primary) {
+            return primary.startsWith('es') ? 'es' : 'en';
+          }
+        } catch (_) {}
+
+        try {
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (tz && SPANISH_TIMEZONES.has(tz)) return 'es';
+        } catch (_) {}
+
+        return 'en';
+      }
+
+      function formatWhatsAppMessage(enText, esText, lang) {
+        if (lang === 'es') return esText;
+        return enText + '\n\n--- Traducción para Yan Carlos ---\n' + esText;
+      }
+
+      function buildWaUrl(message) {
+        return WHATSAPP_BASE + '?text=' + encodeURIComponent(message);
+      }
+
+      function formatDateDisplay(dateObj, lang) {
+        if (!dateObj) return I18N[lang].form_date_placeholder;
+        const m = MONTHS[lang][dateObj.getMonth()].slice(0, 3);
+        return lang === 'es'
+          ? dateObj.getDate() + ' ' + m + ' ' + dateObj.getFullYear()
+          : m + ' ' + dateObj.getDate() + ', ' + dateObj.getFullYear();
+      }
+
+      function getCurrentRoute() {
+        return ROUTE_OPTIONS.find(function (o) { return o.id === selectedRoute; }) || ROUTE_OPTIONS[0];
+      }
+
+      function getCurrentPax() {
+        return PAX_OPTIONS.find(function (o) { return o.id === selectedPax; }) || PAX_OPTIONS[0];
+      }
+
+      function buildBookingMessages() {
+        const routeObj = getCurrentRoute();
+        const paxObj = getCurrentPax();
+        const flightVal = (document.getElementById('flight-input') ? document.getElementById('flight-input').value : '').trim();
+
+        const enLines = [
+          'Hello Mr. Carlos! I would like to book a direct private transfer with TAXI LAS TERRENAS AIRPORT:',
+          '• Route: ' + routeObj.en.label,
+          '• Reference Fare: ' + routeObj.en.fare,
+          '• Passengers: ' + paxObj.en.label
+        ];
+        const esLines = [
+          '¡Hola Mr. Carlos! Quisiera reservar un traslado privado directo con TAXI LAS TERRENAS AIRPORT:',
+          '• Ruta: ' + routeObj.es.label,
+          '• Tarifa de Referencia: ' + routeObj.es.fare,
+          '• Pasajeros: ' + paxObj.es.label
+        ];
+
+        if (selectedDate) {
+          enLines.push('• Date: ' + formatDateDisplay(selectedDate, 'en'));
+          esLines.push('• Fecha: ' + formatDateDisplay(selectedDate, 'es'));
+        }
+        if (flightVal) {
+          enLines.push('• Flight Number: ' + flightVal.toUpperCase());
+          esLines.push('• Número de Vuelo: ' + flightVal.toUpperCase());
+        }
+
+        return { en: enLines.join('\n'), es: esLines.join('\n') };
+      }
+
+      function updateAllWhatsAppLinks() {
+        const routeObj = getCurrentRoute();
+
+        document.querySelectorAll('[data-wa-type]').forEach(function (el) {
+          const type = el.getAttribute('data-wa-type');
+          let enText = "Hello Mr. Carlos! I'd like to inquire about a direct private airport transfer with TAXI LAS TERRENAS AIRPORT.";
+          let esText = '¡Hola Mr. Carlos! Quisiera consultar por un traslado privado directo con TAXI LAS TERRENAS AIRPORT.';
+
+          if (type === 'route') {
+            const rKey = el.getAttribute('data-wa-key');
+            const rObj = ROUTE_OPTIONS.find(function (o) { return o.id === rKey; }) || ROUTE_OPTIONS[0];
+            enText = "Hello Mr. Carlos! I'd like to reserve this private transfer:\n• Route: " + rObj.en.label + '\n• Reference Fare: ' + rObj.en.fare;
+            esText = '¡Hola Mr. Carlos! Quisiera reservar este traslado privado:\n• Ruta: ' + rObj.es.label + '\n• Tarifa de Referencia: ' + rObj.es.fare;
+          } else if (type === 'fleet') {
+            const fKey = el.getAttribute('data-wa-key');
+            const pair = FLEET_TEMPLATES[fKey];
+            if (pair) {
+              enText = pair.en;
+              esText = pair.es;
+            }
+          } else if (type === 'night') {
+            enText = "Hello Mr. Carlos! I need a 24/7 late-night or early-morning private airport pickup to Las Terrenas.";
+            esText = '¡Hola Mr. Carlos! Necesito una recogida privada de madrugada o noche (servicio 24/7) hacia Las Terrenas.';
+          } else if (type === 'sticky') {
+            const msgPair = buildBookingMessages();
+            enText = msgPair.en;
+            esText = msgPair.es;
+          }
+
+          el.setAttribute('href', buildWaUrl(formatWhatsAppMessage(enText, esText, currentLang)));
+        });
+
+        const stickyFareEl = document.getElementById('sticky-fare');
+        if (stickyFareEl) {
+          stickyFareEl.textContent = routeObj[currentLang].shortFare;
+        }
+      }
+
+      function renderRoutePicker() {
+        const container = document.getElementById('route-options');
+        const current = getCurrentRoute();
+
+        document.getElementById('route-display-code').textContent = current.code;
+        document.getElementById('route-display-text').textContent = current[currentLang].label;
+        document.getElementById('route-display-fare').textContent = current[currentLang].fare;
+
+        const estLabel = document.getElementById('live-estimate-label');
+        const estPrice = document.getElementById('live-estimate-price');
+        if (estLabel) {
+          estLabel.textContent = current.priceUsd ? I18N[currentLang].form_estimate_label : I18N[currentLang].form_estimate_local_label;
+        }
+        if (estPrice) {
+          estPrice.textContent = current[currentLang].fare;
+        }
+
+        container.innerHTML = ROUTE_OPTIONS.map(function (opt) {
+          const isSelected = opt.id === selectedRoute;
+          return (
+            '<button type="button" role="option" aria-selected="' + isSelected + '" onclick="StudioMogli.selectRoute(\'' + opt.id + '\')" class="w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl border text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt ' + (isSelected ? 'bg-cobalt-soft/70 border-cobalt' : 'border-slate-200 hover:bg-mist hover:border-cobalt/40') + '">' +
+              '<span class="flex items-center gap-3 min-w-0">' +
+                '<span class="min-w-[44px] text-center px-2 py-1 rounded-md bg-cobalt text-white text-[11px] font-bold tracking-wider shrink-0 tabular-nums">' + opt.code + '</span>' +
+                '<span class="flex flex-col min-w-0">' +
+                  '<span class="text-sm font-semibold text-aviation leading-snug">' + opt[currentLang].label + '</span>' +
+                  '<span class="text-xs text-slate-500 mt-0.5">' + opt[currentLang].meta + '</span>' +
+                '</span>' +
+              '</span>' +
+              '<span class="text-right shrink-0">' +
+                '<span class="block text-xs font-extrabold text-cobalt tabular-nums">' + opt[currentLang].shortFare + '</span>' +
+              '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderPaxPicker() {
+        const container = document.getElementById('pax-options');
+        const current = getCurrentPax();
+
+        document.getElementById('pax-display-text').textContent = current[currentLang].label;
+
+        container.innerHTML = PAX_OPTIONS.map(function (opt) {
+          const isSelected = opt.id === selectedPax;
+          return (
+            '<button type="button" role="option" aria-selected="' + isSelected + '" onclick="StudioMogli.selectPax(\'' + opt.id + '\')" class="w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl border text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-cobalt ' + (isSelected ? 'bg-cobalt-soft/70 border-cobalt' : 'border-slate-200 hover:bg-mist hover:border-cobalt/40') + '">' +
+              '<span class="flex items-center gap-3 min-w-0">' +
+                '<span class="min-w-[44px] text-center px-2 py-1 rounded-md bg-aviation text-white text-[11px] font-bold shrink-0 tabular-nums">' + opt.badge + '</span>' +
+                '<span class="flex flex-col min-w-0">' +
+                  '<span class="text-sm font-semibold text-aviation leading-snug">' + opt[currentLang].label + '</span>' +
+                  '<span class="text-xs text-slate-500 mt-0.5">' + opt[currentLang].meta + '</span>' +
+                '</span>' +
+              '</span>' +
+              '<span class="w-5 h-5 rounded-full inline-flex items-center justify-center bg-cobalt text-white shrink-0 transition ' + (isSelected ? 'opacity-100 scale-100' : 'opacity-0 scale-75') + '" aria-hidden="true">' +
+                '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>' +
+              '</span>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function renderCalendar() {
+        const dateTextEl = document.getElementById('date-display-text');
+        if (dateTextEl) {
+          dateTextEl.textContent = formatDateDisplay(selectedDate, currentLang);
+          if (selectedDate) {
+            dateTextEl.classList.remove('text-slate-500', 'font-medium');
+            dateTextEl.classList.add('text-aviation', 'font-semibold');
+          } else {
+            dateTextEl.classList.remove('text-aviation', 'font-semibold');
+            dateTextEl.classList.add('text-slate-500', 'font-medium');
+          }
+        }
+
+        const monthLabel = document.getElementById('cal-month-label');
+        if (monthLabel) {
+          monthLabel.textContent = MONTHS[currentLang][calViewMonth] + ' ' + calViewYear;
+        }
+
+        const prevBtn = document.getElementById('cal-prev');
+        if (prevBtn) {
+          const isCurrentOrPastMonth =
+            calViewYear < todayLocal.getFullYear() ||
+            (calViewYear === todayLocal.getFullYear() && calViewMonth <= todayLocal.getMonth());
+          prevBtn.disabled = isCurrentOrPastMonth;
+        }
+
+        const weekdaysEl = document.getElementById('cal-weekdays');
+        if (weekdaysEl) {
+          weekdaysEl.innerHTML = WEEKDAYS[currentLang].map(function (wd) {
+            return '<span class="text-[11px] font-bold text-slate-400 py-1">' + wd + '</span>';
+          }).join('');
+        }
+
+        const daysEl = document.getElementById('cal-days');
+        if (!daysEl) return;
+
+        const firstDayOfWeek = new Date(calViewYear, calViewMonth, 1).getDay();
+        const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+        let html = '';
+
+        for (let i = 0; i < firstDayOfWeek; i++) {
+          html += '<span></span>';
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const cellDate = new Date(calViewYear, calViewMonth, day);
+          const isPast = cellDate < todayLocal;
+          const isToday =
+            cellDate.getFullYear() === todayLocal.getFullYear() &&
+            cellDate.getMonth() === todayLocal.getMonth() &&
+            cellDate.getDate() === todayLocal.getDate();
+          const isSelected =
+            selectedDate &&
+            cellDate.getFullYear() === selectedDate.getFullYear() &&
+            cellDate.getMonth() === selectedDate.getMonth() &&
+            cellDate.getDate() === selectedDate.getDate();
+
+          let classes = 'h-10 rounded-xl text-sm font-semibold tabular-nums transition flex items-center justify-center ';
+          if (isPast) {
+            classes += 'text-slate-300 cursor-not-allowed';
+          } else if (isSelected) {
+            classes += 'bg-cobalt text-white shadow-sm';
+          } else if (isToday) {
+            classes += 'bg-cobalt-soft text-cobalt ring-1 ring-cobalt/40 hover:bg-cobalt hover:text-white';
+          } else {
+            classes += 'text-aviation hover:bg-mist hover:text-cobalt';
+          }
+
+          html +=
+            '<button type="button" ' +
+            (isPast ? 'disabled ' : 'onclick="StudioMogli.selectDate(' + calViewYear + ',' + calViewMonth + ',' + day + ')" ') +
+            'class="' + classes + '">' + day + '</button>';
+        }
+
+        daysEl.innerHTML = html;
+      }
+
+      function closeAllPickers(restoreFocus) {
+        const previousPicker = activePicker;
+
+        ['route', 'pax', 'date'].forEach(function (name) {
+          const sheet = document.getElementById('sm-' + name + '-sheet');
+          const trigger = document.getElementById('trigger-' + name);
+          if (sheet) sheet.classList.remove('is-open');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+
+        const backdrop = document.getElementById('sm-overlay-backdrop');
+        if (backdrop) backdrop.classList.remove('is-open');
+
+        document.body.classList.remove('overflow-hidden');
+        activePicker = null;
+
+        if (restoreFocus && previousPicker) {
+          const trigger = document.getElementById('trigger-' + previousPicker);
+          if (trigger) trigger.focus();
+        }
+      }
+
+      function openPicker(name) {
+        if (activePicker === name) {
+          closeAllPickers(true);
+          return;
+        }
+
+        closeAllPickers(false);
+
+        const sheet = document.getElementById('sm-' + name + '-sheet');
+        const trigger = document.getElementById('trigger-' + name);
+        const backdrop = document.getElementById('sm-overlay-backdrop');
+        if (!sheet || !trigger || !backdrop) return;
+
+        if (name === 'date') {
+          if (selectedDate) {
+            calViewYear = selectedDate.getFullYear();
+            calViewMonth = selectedDate.getMonth();
+          } else {
+            calViewYear = todayLocal.getFullYear();
+            calViewMonth = todayLocal.getMonth();
+          }
+          renderCalendar();
+        }
+
+        backdrop.classList.add('is-open');
+        sheet.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('overflow-hidden');
+        activePicker = name;
+
+        window.requestAnimationFrame(function () {
+          const focusEl = sheet.querySelector('[aria-selected="true"]') || sheet.querySelector('button:not([disabled])');
+          if (focusEl) focusEl.focus({ preventScroll: true });
+        });
+      }
+
+      function selectRoute(id) {
+        selectedRoute = id;
+        renderRoutePicker();
+        updateAllWhatsAppLinks();
+        closeAllPickers(true);
+      }
+
+      function selectPax(id) {
+        selectedPax = id;
+        renderPaxPicker();
+        updateAllWhatsAppLinks();
+        closeAllPickers(true);
+      }
+
+      function selectDate(year, month, day) {
+        selectedDate = new Date(year, month, day);
+        renderCalendar();
+        updateAllWhatsAppLinks();
+        closeAllPickers(true);
+      }
+
+      function clearDate() {
+        selectedDate = null;
+        renderCalendar();
+        updateAllWhatsAppLinks();
+        closeAllPickers(true);
+      }
+
+      function selectToday() {
+        selectedDate = new Date(todayLocal.getFullYear(), todayLocal.getMonth(), todayLocal.getDate());
+        calViewYear = todayLocal.getFullYear();
+        calViewMonth = todayLocal.getMonth();
+        renderCalendar();
+        updateAllWhatsAppLinks();
+        closeAllPickers(true);
+      }
+
+      function changeMonth(delta) {
+        const next = new Date(calViewYear, calViewMonth + delta, 1);
+        const minMonth = new Date(todayLocal.getFullYear(), todayLocal.getMonth(), 1);
+        if (next < minMonth) return;
+        calViewYear = next.getFullYear();
+        calViewMonth = next.getMonth();
+        renderCalendar();
+      }
+
+      function showImageFallback(imgEl, label) {
+        imgEl.style.display = 'none';
+        const fallback = imgEl.parentElement.querySelector('.img-fallback');
+        if (fallback) {
+          const labelEl = fallback.querySelector('.img-fallback-label');
+          if (labelEl && label) labelEl.textContent = label;
+          fallback.classList.remove('hidden');
+          fallback.classList.add('flex');
+        }
+      }
+
+      function setLanguage(lang, persist) {
+        if (!I18N[lang]) return;
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        if (persist) saveStoredLang(lang);
+
+        const dict = I18N[lang];
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        const flightInput = document.getElementById('flight-input');
+        if (flightInput) {
+          flightInput.placeholder = dict.form_flight_placeholder;
+        }
+
+        const enBtn = document.getElementById('btn-lang-en');
+        const esBtn = document.getElementById('btn-lang-es');
+
+        if (lang === 'en') {
+          enBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold tracking-wide transition-colors bg-cobalt text-white';
+          esBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold tracking-wide transition-colors text-slate-600 hover:text-aviation';
+        } else {
+          esBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold tracking-wide transition-colors bg-cobalt text-white';
+          enBtn.className = 'px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold tracking-wide transition-colors text-slate-600 hover:text-aviation';
+        }
+        enBtn.setAttribute('aria-pressed', String(lang === 'en'));
+        esBtn.setAttribute('aria-pressed', String(lang === 'es'));
+
+        renderRoutePicker();
+        renderPaxPicker();
+        renderCalendar();
+        updateAllWhatsAppLinks();
+      }
+
+      function init() {
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        setLanguage(detectInitialLanguage(), false);
+
+        const form = document.getElementById('direct-booking-form');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            closeAllPickers(false);
+            try {
+              const pair = buildBookingMessages();
+              window.open(buildWaUrl(formatWhatsAppMessage(pair.en, pair.es, currentLang)), '_blank', 'noopener,noreferrer');
+            } catch (_) {
+              window.open(WHATSAPP_BASE, '_blank', 'noopener,noreferrer');
+            }
+          });
+        }
+
+        const flightInput = document.getElementById('flight-input');
+        if (flightInput) {
+          flightInput.addEventListener('input', updateAllWhatsAppLinks);
+        }
+
+        const backdrop = document.getElementById('sm-overlay-backdrop');
+        if (backdrop) {
+          backdrop.addEventListener('click', function () {
+            closeAllPickers(true);
+          });
+        }
+
+        document.addEventListener('keydown', function (e) {
+          if (!activePicker) return;
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeAllPickers(true);
+          }
+        });
+
+        document.querySelectorAll('[data-media-guard]').forEach(function (el) {
+          el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+          el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        });
+
+        const revealEls = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          const observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+          );
+          revealEls.forEach(function (el) { observer.observe(el); });
+        } else {
+          revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+
+      return {
+        setLanguage: setLanguage,
+        openPicker: openPicker,
+        closeAllPickers: function () { closeAllPickers(true); },
+        selectRoute: selectRoute,
+        selectPax: selectPax,
+        selectDate: selectDate,
+        clearDate: clearDate,
+        selectToday: selectToday,
+        changeMonth: changeMonth,
+        showImageFallback: showImageFallback
+      };
+    })();
+  </script>
+</body>
+</html>
